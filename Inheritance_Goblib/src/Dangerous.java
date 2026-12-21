@@ -1,4 +1,6 @@
-package PACKAGE_NAME;
-
-public interface Dangerous {
+public interface Dangerous extends Obstacle{
+//
+//    default void wrhiteName() {
+//        System.out.println("Dangerous");
+//    }
 }

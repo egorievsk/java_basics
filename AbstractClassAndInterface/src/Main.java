@@ -1,9 +1,5 @@
-import javax.lang.model.type.PrimitiveType;
 import java.awt.*;
 import java.util.*;
-
-import static java.net.Proxy.Type.HTTP;
-import static javax.swing.text.html.FormSubmitEvent.MethodType.POST;
 
 public class Main {
     public static void main(String[] args) {
@@ -42,7 +38,7 @@ public class Main {
                         ВЛОЖЕННЫЕ КЛАССЫ:
                             -статические вложенные классы, созданные внутри другого класса,
                             -нестатические вложенные классы, созданные внутри другого класса,
-                            -классы созданные внутри метода, локальные классы. class Chandelier
+                            -классы созданные внутри метода, локальные классы. Class Chandelier
                             -анонимные классы.
                         Зачем нужны вложенные классы:
                             -для построения логичной архитектуры,
