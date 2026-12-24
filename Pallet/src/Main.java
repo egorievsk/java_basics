@@ -21,6 +21,7 @@ void main() {
 
      */
 
+    /*
     LocalDate today = LocalDate.now();
     LocalDate productionDate = today.minusDays(10);
     LocalDate expirationDate = productionDate.plusDays(14);
@@ -33,4 +34,12 @@ void main() {
     } else {
         System.out.println("Товар свежий, можно продавать!");
     }
+
+     */
+
+    String rawDate = "23.12.2026";
+    DateTimeFormatter formatter2 = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    LocalDate deliveryDate = LocalDate.parse(rawDate, formatter2);
+    deliveryDate = deliveryDate.plusDays(3);
+    System.out.println(deliveryDate.format(formatter2));
 }
