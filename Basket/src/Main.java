@@ -1,3 +1,5 @@
+import java.sql.Array;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public static void main(String[] args) {
@@ -83,7 +85,7 @@ public static void main(String[] args) {
     for(String endPointRoute: finalRoute) {
         System.out.println(endPointRoute);
     }
-    */
+
 
     String tripDatewStr = "31.12.2026";
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
@@ -98,6 +100,62 @@ public static void main(String[] args) {
     for(String pass: finalPassengers) {
         System.out.println(pass);
     }
+    *
+
+
+    String startStr = "25.12.2026";
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    LocalDate date = LocalDate.parse(startStr,formatter);
+    date = date.plusDays(6);
+    String[] gifts = {"Книга","Часы"};
+    ArrayList<String> giftList = new ArrayList<>(Arrays.asList(gifts));
+    giftList.add("Шарф");
+    String[] finalGift = giftList.toArray(new String[0]);
+    for(String gift: finalGift) {
+        System.out.println(gift);
+    }
+    Collection<String> collection = new ArrayList<>();
+     */
+
+    String text = "Java это очень круто всегда";
+    String[] textArray = text.split(" ");
+    int lengthArray = textArray.length - 1;
+    for(int i = lengthArray; i > lengthArray / 2; i--){
+        String temp = textArray[i];
+        textArray[i] = textArray[lengthArray - i];
+        textArray[lengthArray - i] = temp;
+    }
+
+    String s1 = "Форель";
+    String s2 = new String("Форель");
+    if (s1.equals(s2)) {
+        System.out.println("Objects are equal at values");
+    }
+
+    if (s1 == s2) {
+        System.out.println("Oblects are equal like as Objects");
+    } else {
+        System.out.println("Object s1 not like as object s2");
+    }
+
+    String[] aray = {"milk","oil butter"};
+    Set<String> str = new HashSet<>();
+    str.add("Fish");
+    str.add("bread");
+    str.addAll(List.of(aray));
+
+    ArrayList<String> deliveries = new ArrayList<>();
+    deliveries.add("Delivery #1");
+    deliveries.add("Delivery #24546");
+    deliveries.add("Delivery #24546");
+    deliveries.add("Broadcast");
+    deliveries.add("Movement");
+    HashSet<String> hashSet = new HashSet<>();
+    hashSet.addAll(deliveries);
+    for (String del: hashSet) {
+        System.out.println(del);
+    }
+
 }
 
 
