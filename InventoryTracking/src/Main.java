@@ -1,4 +1,3 @@
-import java.sql.SQLOutput;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -92,7 +91,7 @@ public class Main {
                 System.out.println("нет подходящего статуса");
         }
 
-        //используется пара ключ, значение а не hashSet где только значения
+        //используется пара ключ, значение, а не hashSet, где только значения
         HashMap<String, Integer> catalog = new HashMap<>();
         catalog.put("Trout", 1450);
         catalog.put("Capelin",570);
@@ -107,19 +106,30 @@ public class Main {
             System.out.println(item + ", цена: " + catalog.get(item));
         }
 
+        //TODO: Extends (расширения), Interface, Abstract class (абстрактные классы)
         System.out.println("\n");
-        //Product product = new Product("Trout", 1450);
+        double totalBasketSum = 0;
+        PieceProduct product = new PieceProduct("Caviar of red 200 gramm", 5000,2);
         WeigthProduct weigthProduct = new WeigthProduct("Trout",1450,2.5D);
-        //product.printInfo();
-        //weigthProduct.printInfo();
+        PieceProduct bread = new PieceProduct("White bread",59,3);
+        WeigthProduct capelin = new WeigthProduct("Capelin big size", 590, 1.236);
 
         ArrayList<Product> basket = new ArrayList<>();
-        //basket.add(product);
+        basket.add(product);
         basket.add(weigthProduct);
         weigthProduct.applyDiscount(10);
+        basket.add(bread);
+        basket.add(capelin);
+        capelin.applyDiscount(3);
+
         for(Product p:basket) {
+            totalBasketSum = totalBasketSum + p.getTotalPrice();
             p.printInfo();
-            p.getTotalPrice();
         }
+        System.out.printf("Basket total amount: " + totalBasketSum);
+
+        System.out.println("\n");
+        System.out.println("Item price over 3000 rubles:");
+        basket.stream().filter(p -> p.getTotalPrice() > 3000).forEach(p -> p.printInfo());
     }
 }
