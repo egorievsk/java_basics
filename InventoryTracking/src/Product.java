@@ -16,6 +16,6 @@ public abstract class Product implements Discountable{
         price = price - (price * percent / 100);
     }
 
-    public abstract  double getTotalPrice();
+    public abstract double getTotalPrice();
 
 }
