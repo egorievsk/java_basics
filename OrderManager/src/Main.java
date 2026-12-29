@@ -1,5 +1,10 @@
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -36,9 +41,26 @@ public class Main {
 
         allOrders.stream().filter(p -> p.getOrderStatus() == OrderStatus.PAID).forEach(p-> p.printReceipt());
 
-        System.out.println("Статистика заказнных продуктов\n");
+        System.out.println("Статистика заказанных продуктов\n");
+        String textReceipt = "Статистика заказанных продуктов\n";
         for(String item: Order.statistic.keySet()){
             System.out.println(item + " - " + Order.statistic.get(item));
+        }
+
+        Path path = Path.of("E:/reciept.txt");
+        try {
+            textReceipt = textReceipt + "\n";
+            textReceipt = textReceipt + order3.getListProducts();
+            Files.writeString(path, textReceipt);
+        } catch (IOException e) {
+            System.out.println("Не получилось записать файл: " + path);
+        }
+
+        try {
+            List<String> readReceipt = Files.readAllLines(path, StandardCharsets.UTF_8);
+            readReceipt.stream().forEach(p-> System.out.println(p));
+        } catch(IOException e) {
+            System.out.println("Не получилось прочитать файл: " + path);
         }
     }
 }

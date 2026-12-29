@@ -57,4 +57,15 @@ public class Order {
 
         System.out.println(getTotalAmount());
     }
+
+    public String getListProducts() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        String textReceipt = "Номер заказа: " + id + " " + dateOrder.format(formatter)
+                + ", " + orderStatus.getTitle() + "\n";
+        for (Product p : items) {
+            textReceipt = textReceipt + (textReceipt.isEmpty() ? "" : "\n") + "Item: " + "'" + p.name + "'" + " total amount: " + p.getFinalPrice() + " rubles.";
+        }
+
+        return textReceipt;
+    }
 }
